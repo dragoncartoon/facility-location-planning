@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+/data/
+/logs/
+/outputs/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+/config/local*.yaml
+/config/local*.yml

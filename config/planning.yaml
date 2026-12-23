@@ -1,0 +1,58 @@
+paths:
+  demand_points: data/input/demand_points.csv
+  facilities: data/input/facilities.csv
+  study_boundary: data/input/study_boundary.geojson
+  areas: data/input/areas.geojson
+  graph: data/input/road_network.graphml
+  cache_dir: data/cache
+  output_dir: outputs
+  log_dir: logs
+
+study:
+  h3_resolutions: [7, 8, 9]
+  selected_h3_resolution: 8
+  auto_select_h3_resolution: true
+  max_p95_representative_error_m: 1000
+  service_time_limit_minutes: 15
+  preparation_minutes: 0
+  vehicle_capacity: 100
+
+facilities:
+  default_max_vehicles: 10
+  require_existing_station_vehicle: true
+
+network:
+  edge_weight: travel_time
+  travel_time_fallback_kph: 30
+  minimum_component_nodes: 2
+  valid_drive_highways:
+    - motorway
+    - motorway_link
+    - trunk
+    - trunk_link
+    - primary
+    - primary_link
+    - secondary
+    - secondary_link
+    - tertiary
+    - tertiary_link
+    - unclassified
+    - residential
+    - living_street
+    - service
+    - road
+  od_cutoff_minutes: 30
+  max_snap_distance_m: 2000
+  nearest_outside_facilities_per_demand: 10
+  cache_od: true
+
+special_zones: {}
+
+optimization:
+  solver: SCIP
+  time_limit_seconds: 120
+  s3_time_limit_seconds: 120
+  relative_mip_gap: 0.0
+  fairness_enabled: true
+  fairness_epsilon: 0.01
+  additions: [1, 2, 3]
